@@ -1,13 +1,26 @@
+/* eslint-disable @next/next/no-img-element */
+import Image from 'next/image'
 import LazyImage from '@/components/LazyImage'
 import { starterConfig } from '../config'
 import CONFIG from '../config'
 import SmartLink from '@/components/SmartLink'
+
+// 静态导出（output: export）模式下不能用 next/image 默认优化器，回退到原来的 LazyImage
+const IS_EXPORT =
+  Boolean(process.env.EXPORT) && process.env.EXPORT !== 'false'
 
 /**
  * 英雄大图区块
  */
 export const Hero = props => {
   const config = props?.NOTION_CONFIG || CONFIG
+  const heroPreviewImage = starterConfig(
+    'STARTER_HERO_PREVIEW_IMAGE',
+    null,
+    config
+  )
+  const siteTitle = starterConfig('TITLE', null, config)
+  const useOptimizedImage = !IS_EXPORT && Boolean(heroPreviewImage)
   return (
     <>
       {/* <!-- ====== Hero Section Start --> */}
@@ -71,22 +84,31 @@ export const Hero = props => {
             </div>
 
             {/* 产品预览图片（首屏 LCP 元素，加 priority 预加载） */}
-            {starterConfig('STARTER_HERO_PREVIEW_IMAGE', null, config) && (
+            {heroPreviewImage && (
               <div className='w-full px-4'>
                 <div
                   className='relative z-10 mx-auto max-w-[845px] opacity-100 visible'>
                   <div className='mt-16 overflow-hidden rounded-[18px] border border-white/10 bg-white/5 shadow-[0_30px_80px_rgba(10,18,42,0.18)]'>
-                    <LazyImage
-                      priority
-                      src={starterConfig(
-                        'STARTER_HERO_PREVIEW_IMAGE',
-                        null,
-                        config
-                      )}
-                      alt={starterConfig('TITLE', null, config)}
-                      title={starterConfig('TITLE', null, config)}
-                      className='mx-auto w-full object-cover object-center'
-                    />
+                    {useOptimizedImage ? (
+                      <Image
+                        src={heroPreviewImage}
+                        alt={siteTitle || 'PaisoTech hydrogen compressor'}
+                        title={siteTitle}
+                        width={2848}
+                        height={1600}
+                        sizes='(max-width: 845px) 100vw, 845px'
+                        priority
+                        className='mx-auto h-auto w-full object-cover object-center'
+                      />
+                    ) : (
+                      <LazyImage
+                        priority
+                        src={heroPreviewImage}
+                        alt={siteTitle}
+                        title={siteTitle}
+                        className='mx-auto w-full object-cover object-center'
+                      />
+                    )}
                   </div>
 
                   {/* 背景图 */}
