@@ -303,14 +303,14 @@ const CONFIG = {
 
   STARTER_FOOTER_SLOGAN: '我们通过技术为品牌和公司创造价值。',
 
-  // 页脚三列菜单组（统一使用相对路径 + 站内已有页面，避免 404）
+  // 页脚三列菜单组（统一使用相对路径 + 站内已有页面）
   STARTER_FOOTER_LINK_GROUP: [
     {
       TITLE: '关于我们',
       LINK_GROUP: [
         { TITLE: '官方主页', URL: '/#home' },
         { TITLE: '关于我们', URL: '/about' },
-        { TITLE: '技术分享', URL: '/technology' },
+        { TITLE: '选型指南', URL: '/article/selection-guide' },
         { TITLE: '应用场景', URL: '/case' }
       ]
     },
@@ -318,14 +318,16 @@ const CONFIG = {
       TITLE: '氢气压缩机产品',
       LINK_GROUP: [
         { TITLE: '产品介绍', URL: '/new-products' },
-        { TITLE: '技术分享', URL: '/technology' },
-        { TITLE: '应用场景', URL: '/case' }
+        { TITLE: '选型指南', URL: '/article/selection-guide' },
+        { TITLE: '定制化部署', URL: '/article/customized-deployment' },
+        { TITLE: '获取报价', URL: '/article/quote' }
       ]
     },
     {
-      TITLE: '定制化部署',
+      TITLE: '支持与服务',
       LINK_GROUP: [
-        { TITLE: '应用场景', URL: '/case' },
+        { TITLE: '技术支持', URL: '/article/technical-support' },
+        { TITLE: '技术分享', URL: '/technology' },
         { TITLE: '部署案例', URL: '/article/example-5' },
         { TITLE: '联系我们', URL: '/about' }
       ]
@@ -334,15 +336,15 @@ const CONFIG = {
 
   STARTER_FOOTER_BLOG_LATEST_TITLE: '最新文章',
 
-  // 以下隐私/法律页面尚未在 Notion 中创建，先隐藏入口，创建后填入对应 slug 即可（如 /article/privacy-policy）
-  STARTER_FOOTER_PRIVACY_POLICY_TEXT: '',
-  STARTER_FOOTER_PRIVACY_POLICY_URL: '',
+  // 法务页面（已在 Notion 创建并发布：privacy-policy / legacy-notice / terms-of-use）
+  STARTER_FOOTER_PRIVACY_POLICY_TEXT: '隐私政策',
+  STARTER_FOOTER_PRIVACY_POLICY_URL: '/privacy-policy',
 
-  STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_TEXT: '',
-  STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_URL: '',
+  STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_TEXT: '法律声明',
+  STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_URL: '/legacy-notice',
 
-  STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_TEXT: '',
-  STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_URL: '',
+  STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_TEXT: '服务协议',
+  STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_URL: '/terms-of-use',
 
   // 404页面的提示语
   STARTER_404_TITLE: '我们似乎找不到您要找的页面。',
