@@ -33,7 +33,10 @@ export const getServerSideProps = async ctx => {
     fields = fields.concat(localeFields)
   }
 
-  fields = getUniqueFields(fields)
+  fields = getUniqueFields(fields).map(field => ({
+    ...field,
+    loc: encodeSitemapLoc(field.loc)
+  }))
 
   // 缓存
   ctx.res.setHeader(
@@ -45,7 +48,15 @@ export const getServerSideProps = async ctx => {
 
 function generateLocalesSitemap(link, allPages, locale) {
   const normalizedLink = normalizeSitemapBaseUrl(link)
-  const normalizedLocale = normalizeSitemapLocale(locale)
+  let normalizedLocale = normalizeSitemapLocale(locale)
+  // 部分站点（如英文站）会把语言前缀直接写进 LINK 配置（例如 https://example.com/en），
+  // 这里避免再次拼接语言前缀，否则会生成 /en/en/... 的重复路径
+  if (
+    normalizedLocale &&
+    normalizedLink.toLowerCase().endsWith(normalizedLocale.toLowerCase())
+  ) {
+    normalizedLocale = ''
+  }
   const dateNow = toSitemapDateString(new Date())
 
   const defaultFields = [
@@ -130,6 +141,16 @@ function generateLocalesSitemap(link, allPages, locale) {
       ?.filter(Boolean) ?? []
 
   return defaultFields.concat(postFields)
+}
+
+function encodeSitemapLoc(loc) {
+  if (!loc) return loc
+  try {
+    // 对包含空格、中文等字符的 URL 做规范化，避免出现不合法的 sitemap 地址
+    return encodeURI(decodeURI(loc))
+  } catch (error) {
+    return encodeURI(loc)
+  }
 }
 
 function getUniqueFields(fields) {
