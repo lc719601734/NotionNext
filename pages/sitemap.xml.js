@@ -48,13 +48,14 @@ export const getServerSideProps = async ctx => {
 
 function generateLocalesSitemap(link, allPages, locale) {
   const normalizedLink = normalizeSitemapBaseUrl(link)
-  let normalizedLocale = normalizeSitemapLocale(locale)
+  const baseLocale = normalizeSitemapLocale(locale)
+  let normalizedLocale = baseLocale
   // 部分站点（如英文站）会把语言前缀直接写进 LINK 配置（例如 https://example.com/en），
   // 这里避免再次拼接语言前缀，否则会生成 /en/en/... 的重复路径
-  if (
-    normalizedLocale &&
+  const linkAlreadyHasLocale =
+    !!normalizedLocale &&
     normalizedLink.toLowerCase().endsWith(normalizedLocale.toLowerCase())
-  ) {
+  if (linkAlreadyHasLocale) {
     normalizedLocale = ''
   }
   const dateNow = toSitemapDateString(new Date())
@@ -124,10 +125,23 @@ function generateLocalesSitemap(link, allPages, locale) {
       // 过滤掉外部链接(http开头)和锚点链接(#开头)
       ?.filter(p => p.slug && !p.slug.startsWith('http') && !p.slug.startsWith('#'))
       ?.map(post => {
+        let slug = post?.slug
+        // 菜单/页面行的 slug 可能本身就带语言前缀（例如 Menu 行的 slug 为 /en/about、/en），
+        // 而 LINK 已包含 /en 时直接拼接会产生 /en/en/about、/en/en；这里去掉重复的 slug 前缀
+        if (linkAlreadyHasLocale && typeof slug === 'string') {
+          const trimmed = slug.trim()
+          const lower = trimmed.toLowerCase()
+          const localeLower = baseLocale.toLowerCase()
+          if (lower === localeLower) {
+            slug = ''
+          } else if (lower.startsWith(`${localeLower}/`)) {
+            slug = trimmed.slice(baseLocale.length)
+          }
+        }
         const loc = buildSitemapLoc({
           baseUrl: normalizedLink,
           locale: normalizedLocale,
-          slug: post?.slug
+          slug
         })
         if (!loc) return null
 
