@@ -19,8 +19,8 @@ const CONFIG = {
   STARTER_HERO_BUTTON_2_URL: '/technology', // 英雄区按钮
   STARTER_HERO_BUTTON_2_ICON: '', // 英雄区按钮2的图标，不需要则留空
 
-  // 英雄区配图，如需隐藏，改为空值即可 ''
-  STARTER_HERO_PREVIEW_IMAGE: '/images/starter/hero/hero-image-paiso.webp', // 产品预览图 ，默认读取public目录下图片
+  // 英雄区配图，如需隐藏，改为空值即可 ''（英文站使用英文版 Hero 图）
+  STARTER_HERO_PREVIEW_IMAGE: '/images/starter/hero/hero-image-paiso-en.webp', // 产品预览图 ，默认读取public目录下图片
   STARTER_HERO_BANNER_IMAGE: '', // hero区下方的全宽图
 
   // 顶部右侧导航暗流
@@ -293,23 +293,25 @@ const CONFIG = {
       LINK_GROUP: [
         { TITLE: 'Home Page', URL: '/#home' },
         { TITLE: 'About Us', URL: '/about' },
-        { TITLE: 'Technical Insights', URL: '/technology' },
-        { TITLE: 'Contact Us', URL: '/about' }
+        { TITLE: 'Selection Guide', URL: '/article/selection-guide' },
+        { TITLE: 'Applications', URL: '/case' }
       ]
     },
     {
       TITLE: 'Hydrogen Compressor',
       LINK_GROUP: [
         { TITLE: 'Product Overview', URL: '/new-products' },
-        { TITLE: 'Applications', URL: '/case' },
-        { TITLE: 'Technical Insights', URL: '/technology' }
+        { TITLE: 'Selection Guide', URL: '/article/selection-guide' },
+        { TITLE: 'Customized Deployment', URL: '/article/customized-deployment' },
+        { TITLE: 'Request a Quote', URL: '/article/quote' }
       ]
     },
     {
-      TITLE: 'Customized Deployment',
+      TITLE: 'Support',
       LINK_GROUP: [
-        { TITLE: 'Application Scenarios', URL: '/case' },
-        { TITLE: 'Technical Articles', URL: '/technology' },
+        { TITLE: 'Technical Support', URL: '/article/technical-support' },
+        { TITLE: 'Technical Insights', URL: '/technology' },
+        { TITLE: 'Applications', URL: '/case' },
         { TITLE: 'Contact Us', URL: '/about' }
       ]
     }
@@ -317,15 +319,15 @@ const CONFIG = {
 
   STARTER_FOOTER_BLOG_LATEST_TITLE: 'Latest Articles',
 
-  // Privacy / Legal / Terms pages are not created in Notion yet; hidden until configured
-  STARTER_FOOTER_PRIVACY_POLICY_TEXT: '',
-  STARTER_FOOTER_PRIVACY_POLICY_URL: '',
+  // Legal pages have been created and published in Notion (privacy-policy / legacy-notice / terms-of-use)
+  STARTER_FOOTER_PRIVACY_POLICY_TEXT: 'Privacy Policy',
+  STARTER_FOOTER_PRIVACY_POLICY_URL: '/privacy-policy',
 
-  STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_TEXT: '',
-  STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_URL: '',
+  STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_TEXT: 'Legal Notice',
+  STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_URL: '/legacy-notice',
 
-  STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_TEXT: '',
-  STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_URL: '',
+  STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_TEXT: 'Terms of Use',
+  STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_URL: '/terms-of-use',
 
   // 404页面的提示语
   STARTER_404_TITLE: 'We can’t seem to find the page you’re looking for.',
