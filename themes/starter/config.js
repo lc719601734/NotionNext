@@ -19,12 +19,11 @@ const CONFIG = {
   STARTER_HERO_ENABLE: true, // 开启英雄区
   STARTER_HERO_TITLE_1: '无油氢气压缩机与高压氢气换热器专业制造商', // 英雄区文字
   STARTER_HERO_TITLE_2: '面向加氢站、无人机加注、分布式制氢与工业特气场景，提供紧凑型压缩与换热装备。', // 英雄区文字
-  // 英雄区两个按钮，如果TEXT留空则隐藏按钮
+  // 英雄区两个按钮，如果TEXT留空则隐藏按钮（使用站内相对路径，方便预览环境和域名切换）
   STARTER_HERO_BUTTON_1_TEXT: '产品介绍', // 英雄区按钮
-  STARTER_HERO_BUTTON_1_URL:
-    'https://www.paisotech.com/new-products', // 英雄区按钮
+  STARTER_HERO_BUTTON_1_URL: '/new-products', // 英雄区按钮
   STARTER_HERO_BUTTON_2_TEXT: '技术分享', // 英雄区按钮
-  STARTER_HERO_BUTTON_2_URL: 'https://www.paisotech.com/technology', // 英雄区按钮
+  STARTER_HERO_BUTTON_2_URL: '/technology', // 英雄区按钮
   STARTER_HERO_BUTTON_2_ICON: '', // 英雄区按钮2的图标，不需要则留空
 
   // 英雄区配图，如需隐藏，改为空值即可 ''
@@ -48,29 +47,29 @@ const CONFIG = {
   STARTER_FEATURE_1_TITLE_1: '极致的小型化', // 特性1
   STARTER_FEATURE_1_TEXT_1: '追求极致的空间设计，减少空间浪费', // 特性1
   STARTER_FEATURE_1_BUTTON_TEXT: '了解更多', // 特性1
-  STARTER_FEATURE_1_BUTTON_URL: 'https://www.paisotech.com/feature-1', // 特性1
+  STARTER_FEATURE_1_BUTTON_URL: '/new-products', // 特性1
 
   STARTER_FEATURE_2_TITLE_1: '无噪音污染', // 特性2
-  STARTER_FEATURE_2_TEXT_1: '低至65分贝的工作噪音,营造安静且高效的工作环境,杜绝员工听力损伤', // 特性2
+  STARTER_FEATURE_2_TEXT_1: '低至65分贝的工作噪音,营造安静且高效的工作环境,杜绍员工听力损伤', // 特性2
   STARTER_FEATURE_2_BUTTON_TEXT: '了解更多', // 特性2
-  STARTER_FEATURE_2_BUTTON_URL:'https://www.paisotech.com/feature-2', // 特性2
+  STARTER_FEATURE_2_BUTTON_URL: '/new-products', // 特性2
 
   STARTER_FEATURE_3_TITLE_1: '优秀的性能', // 特性3
   STARTER_FEATURE_3_TEXT_1: '基于优秀的电驱控制技术，更快的响应速度和更好的压力控制；严寒地区低温快速启动：相比于传统液压驱动压缩机在低温下需要数十分钟预热，而我们的设备可以做到随用随启', // 特性3
   STARTER_FEATURE_3_BUTTON_TEXT: '了解更多', // 特性3
-  STARTER_FEATURE_3_BUTTON_URL: 'https://www.paisotech.com/feature-3', // 特性3
+  STARTER_FEATURE_3_BUTTON_URL: '/new-products', // 特性3
 
   STARTER_FEATURE_4_TITLE_1: '安全可靠', // 特性4
   STARTER_FEATURE_4_TEXT_1: '伺服电机制动器具备断电抱闸自锁功能,全面的急停连锁控制,防爆设计,长达5000~8000h的保养周期', // 特性4
   STARTER_FEATURE_4_BUTTON_TEXT: '了解更多', // 特性4
-  STARTER_FEATURE_4_BUTTON_URL: 'https://www.paisotech.com/feature-4', // 特性4
+  STARTER_FEATURE_4_BUTTON_URL: '/new-products', // 特性4
 
   // 首页ABOUT区块
   STARTER_ABOUT_ENABLE: true, // ABOUT区块开关
   STARTER_ABOUT_TITLE: '高效、稳定的氢能源与特气解决方案',
   STARTER_ABOUT_TEXT: 'PaisoTech 致力于为工业与应用场景客户提供高可靠性的氢气增压、储运与热管理解决方案，帮助客户以更低成本实现更高效、可持续的用气运营。 <br /> <br /> 面向复杂场景，我们持续优化系统稳定性、安全性与现场适配能力，打造更具竞争力的产品与服务体系。',
   STARTER_ABOUT_BUTTON_TEXT: '了解更多',
-  STARTER_ABOUT_BUTTON_URL: 'https://www.paisotech.com/case',
+  STARTER_ABOUT_BUTTON_URL: '/case',
   STARTER_ABOUT_IMAGE_1: '/images/starter/about/about-image-01.jpg',
   STARTER_ABOUT_IMAGE_2: '/images/starter/about/about-image-02.jpg',
   STARTER_ABOUT_TIPS_1: '10+',
@@ -304,66 +303,46 @@ const CONFIG = {
 
   STARTER_FOOTER_SLOGAN: '我们通过技术为品牌和公司创造价值。',
 
-  // 页脚三列菜单组
+  // 页脚三列菜单组（统一使用相对路径 + 站内已有页面，避免 404）
   STARTER_FOOTER_LINK_GROUP: [
     {
       TITLE: '关于我们',
       LINK_GROUP: [
         { TITLE: '官方主页', URL: '/#home' },
-        { TITLE: '关于我们', URL: 'https://www.paisotech.com/about' },
-        {
-          TITLE: '技术支持',
-          URL: 'https://www.paisotech.com/article/technical-support'
-        },
-        {
-          TITLE: '合作申请',
-          URL: 'https://www.paisotech.com/article/my-service'
-        }
+        { TITLE: '关于我们', URL: '/about' },
+        { TITLE: '技术分享', URL: '/technology' },
+        { TITLE: '应用场景', URL: '/case' }
       ]
     },
     {
       TITLE: '氢气压缩机产品',
       LINK_GROUP: [
-        {
-          TITLE: '选型指南',
-          URL: 'https://www.paisotech.com/article/selection-guide'
-        },
-        {
-          TITLE: '技术支持',
-          URL: 'https://www.paisotech.com/article/technical-support'
-        },
-        { TITLE: '合作申请', URL: 'https://www.paisotech.com/article/my-service' }
+        { TITLE: '产品介绍', URL: '/new-products' },
+        { TITLE: '技术分享', URL: '/technology' },
+        { TITLE: '应用场景', URL: '/case' }
       ]
     },
     {
       TITLE: '定制化部署',
       LINK_GROUP: [
-        {
-          TITLE: '场景调研与需求定制',
-          URL: 'https://www.paisotech.com/article/customized-deployment'
-        },
-        {
-          TITLE: '方案与报价',
-          URL: 'https://www.paisotech.com/article/quote'
-        },
-        {
-          TITLE: '部署案例',
-          URL: 'https://paisotech.com/article/example-5'
-        }
+        { TITLE: '应用场景', URL: '/case' },
+        { TITLE: '部署案例', URL: '/article/example-5' },
+        { TITLE: '联系我们', URL: '/about' }
       ]
     }
   ],
 
   STARTER_FOOTER_BLOG_LATEST_TITLE: '最新文章',
 
-  STARTER_FOOTER_PRIVACY_POLICY_TEXT: '隐私政策',
-  STARTER_FOOTER_PRIVACY_POLICY_URL: '/privacy-policy',
+  // 以下隐私/法律页面尚未在 Notion 中创建，先隐藏入口，创建后填入对应 slug 即可（如 /article/privacy-policy）
+  STARTER_FOOTER_PRIVACY_POLICY_TEXT: '',
+  STARTER_FOOTER_PRIVACY_POLICY_URL: '',
 
-  STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_TEXT: '法律声明',
-  STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_URL: '/legacy-notice',
+  STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_TEXT: '',
+  STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_URL: '',
 
-  STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_TEXT: '服务协议',
-  STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_URL: '/terms-of-use',
+  STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_TEXT: '',
+  STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_URL: '',
 
   // 404页面的提示语
   STARTER_404_TITLE: '我们似乎找不到您要找的页面。',
@@ -377,8 +356,7 @@ const CONFIG = {
   STARTER_CTA_DESCRIPTION:
     '访问技术分享板块，我们提供了详细的应用案例，帮助您即刻了解',
   STARTER_CTA_BUTTON: true, // 是否显示按钮
-  STARTER_CTA_BUTTON_URL:
-    'https://www.paisotech.com/about',
+  STARTER_CTA_BUTTON_URL: '/about',
   STARTER_CTA_BUTTON_TEXT: '联系方式',
 
   STARTER_POST_REDIRECT_ENABLE: false, // 默認開啟重定向
