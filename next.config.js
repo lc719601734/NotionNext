@@ -335,6 +335,16 @@ const nextConfig = {
           ]
         },
         {
+          // 站点静态图（public/images，含 Hero / 工厂照片 / 图标）缓存 7 天，各省重复回源验证
+          source: '/images/:path*',
+          headers: [
+            {
+              key: 'Cache-Control',
+              value: 'public, max-age=604800, stale-while-revalidate=86400'
+            }
+          ]
+        },
+        {
           source: '/:path*{/}?',
           headers: [
             // 为了博客兼容性，不做过多安全限制
