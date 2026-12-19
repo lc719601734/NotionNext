@@ -11,6 +11,15 @@ export const Footer = props => {
     ? props?.latestPosts.slice(0, footerPostCount)
     : []
   const STARTER_FOOTER_LINK_GROUP = siteConfig('STARTER_FOOTER_LINK_GROUP', [])
+  const privacyPolicyText = siteConfig('STARTER_FOOTER_PRIVACY_POLICY_TEXT', '')
+  const legalNoticeText = siteConfig(
+    'STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_TEXT',
+    ''
+  )
+  const termsOfServiceText = siteConfig(
+    'STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_TEXT',
+    ''
+  )
   return (
     <>
       {/* <!-- ====== Footer Section Start --> */}
@@ -104,27 +113,33 @@ export const Footer = props => {
               <div className='w-full px-4 md:w-2/3 lg:w-1/2'>
                 <div className='my-1'>
                   <div className='-mx-3 flex items-center justify-center md:justify-start'>
-                    <SmartLink
-                      href={siteConfig('STARTER_FOOTER_PRIVACY_POLICY_URL', '')}
-                      className='px-3 text-base text-gray-7 hover:text-white hover:underline'>
-                      {siteConfig('STARTER_FOOTER_PRIVACY_POLICY_TEXT')}
-                    </SmartLink>
-                    <SmartLink
-                      href={siteConfig(
-                        'STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_URL', ''
-                      )}
-                      className='px-3 text-base text-gray-7 hover:text-white hover:underline'>
-                      {siteConfig('STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_TEXT')}
-                    </SmartLink>
-                    <SmartLink
-                      href={siteConfig(
-                        'STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_URL', ''
-                      )}
-                      className='px-3 text-base text-gray-7 hover:text-white hover:underline'>
-                      {siteConfig(
-                        'STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_TEXT', ''
-                      )}
-                    </SmartLink>
+                    {privacyPolicyText && (
+                      <SmartLink
+                        href={siteConfig('STARTER_FOOTER_PRIVACY_POLICY_URL', '')}
+                        className='px-3 text-base text-gray-7 hover:text-white hover:underline'>
+                        {privacyPolicyText}
+                      </SmartLink>
+                    )}
+                    {legalNoticeText && (
+                      <SmartLink
+                        href={siteConfig(
+                          'STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_URL',
+                          ''
+                        )}
+                        className='px-3 text-base text-gray-7 hover:text-white hover:underline'>
+                        {legalNoticeText}
+                      </SmartLink>
+                    )}
+                    {termsOfServiceText && (
+                      <SmartLink
+                        href={siteConfig(
+                          'STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_URL',
+                          ''
+                        )}
+                        className='px-3 text-base text-gray-7 hover:text-white hover:underline'>
+                        {termsOfServiceText}
+                      </SmartLink>
+                    )}
                   </div>
                 </div>
               </div>

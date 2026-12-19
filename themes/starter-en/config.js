@@ -12,16 +12,15 @@ const CONFIG = {
   STARTER_HERO_ENABLE: true, // 开启英雄区
   STARTER_HERO_TITLE_1: 'Oil-free Hydrogen Compressor and High-Pressure Heat Exchanger Manufacturer', // 英雄区文字
   STARTER_HERO_TITLE_2: 'Compact, low-noise compression and thermal management systems for hydrogen refueling, drone fueling, and industrial gas applications.', // 英雄区文字
-  // 英雄区两个按钮，如果TEXT留空则隐藏按钮
+  // 英雄区两个按钮，如果TEXT留空则隐藏按钮（使用站内相对路径，Next.js 会自动添加 /en 语言前缀）
   STARTER_HERO_BUTTON_1_TEXT: 'Product Overview', // 英雄区按钮
-  STARTER_HERO_BUTTON_1_URL:
-    'https://www.paisotech.com/en/new-products', // 英雄区按钮
+  STARTER_HERO_BUTTON_1_URL: '/new-products', // 英雄区按钮
   STARTER_HERO_BUTTON_2_TEXT: 'Technical Resources', // 英雄区按钮
-  STARTER_HERO_BUTTON_2_URL: 'https://www.paisotech.com/en/technology', // 英雄区按钮
+  STARTER_HERO_BUTTON_2_URL: '/technology', // 英雄区按钮
   STARTER_HERO_BUTTON_2_ICON: '', // 英雄区按钮2的图标，不需要则留空
 
-  // 英雄区配图，如需隐藏，改为空值即可 ''
-  STARTER_HERO_PREVIEW_IMAGE: '/images/starter/hero/hero-image-paiso.webp', // 产品预览图 ，默认读取public目录下图片
+  // 英雄区配图，如需隐藏，改为空值即可 ''（英文站使用英文版 Hero 图）
+  STARTER_HERO_PREVIEW_IMAGE: '/images/starter/hero/hero-image-paiso-en.webp', // 产品预览图 ，默认读取public目录下图片
   STARTER_HERO_BANNER_IMAGE: '', // hero区下方的全宽图
 
   // 顶部右侧导航暗流
@@ -41,29 +40,29 @@ const CONFIG = {
   STARTER_FEATURE_1_TITLE_1: 'Ultimate Miniaturization', // 特性1
   STARTER_FEATURE_1_TEXT_1: 'Optimize space. Eliminate waste', // 特性1
   STARTER_FEATURE_1_BUTTON_TEXT: 'Learn more', // 特性1
-  STARTER_FEATURE_1_BUTTON_URL: 'https://www.paisotech.com/en/feature-1', // 特性1
+  STARTER_FEATURE_1_BUTTON_URL: '/feature-1', // 特性1
 
   STARTER_FEATURE_2_TITLE_1: 'Pollution-Free', // 特性2
   STARTER_FEATURE_2_TEXT_1: 'As low as 65dB during operation, creating a quiet and efficient working environment and protecting employees from hearing damage.', // 特性2
   STARTER_FEATURE_2_BUTTON_TEXT: 'Learn more', // 特性2
-  STARTER_FEATURE_2_BUTTON_URL:'https://www.paisotech.com/en/feature-2', // 特性2
+  STARTER_FEATURE_2_BUTTON_URL: '/feature-2', // 特性2
 
   STARTER_FEATURE_3_TITLE_1: 'Excellent Performance', // 特性3
   STARTER_FEATURE_3_TEXT_1: 'Based on excellent electric drive control technology, it offers faster response and better pressure control; quick start in extremely cold regions: compared to traditional hydraulic-driven compressors that need tens of minutes to warm up in low temperatures, our equipment can be used and started anytime.', // 特性3
   STARTER_FEATURE_3_BUTTON_TEXT: 'Learn more', // 特性3
-  STARTER_FEATURE_3_BUTTON_URL: 'https://www.paisotech.com/en/feature-3', // 特性3
+  STARTER_FEATURE_3_BUTTON_URL: '/feature-3', // 特性3
 
   STARTER_FEATURE_4_TITLE_1: 'Safe & Reliable', // 特性4
   STARTER_FEATURE_4_TEXT_1: 'Servo brake with self-locking, emergency stop interlock, explosion-proof design, 5000-8000h service life.', // 特性4
   STARTER_FEATURE_4_BUTTON_TEXT: 'Learn more', // 特性4
-  STARTER_FEATURE_4_BUTTON_URL: 'https://www.paisotech.com/en/feature-4', // 特性4
+  STARTER_FEATURE_4_BUTTON_URL: '/feature-4', // 特性4
 
   // 首页ABOUT区块
   STARTER_ABOUT_ENABLE: true, // ABOUT区块开关
   STARTER_ABOUT_TITLE: 'Reliable hydrogen and gas handling solutions for industrial operations.',
   STARTER_ABOUT_TEXT: 'PaisoTech delivers safe, efficient, and scalable hydrogen compression, storage, and thermal management solutions for industrial and field applications, helping customers improve system reliability and reduce long-term operating cost. <br /> <br /> Built for complex conditions, our solutions are designed to support practical deployment and long-term performance stability.',
   STARTER_ABOUT_BUTTON_TEXT: 'Learn more',
-  STARTER_ABOUT_BUTTON_URL: 'https://www.paisotech.com/en/case',
+  STARTER_ABOUT_BUTTON_URL: '/case',
   STARTER_ABOUT_IMAGE_1: '/images/starter/about/about-image-01.jpg',
   STARTER_ABOUT_IMAGE_2: '/images/starter/about/about-image-02.jpg',
   STARTER_ABOUT_TIPS_1: '10+',
@@ -201,7 +200,6 @@ const CONFIG = {
   STARTER_TEAM_TEXT_1: 'Paisotech Team provide the best hydrogen boosting and refueling solutions.',
   STARTER_TEAM_TEXT_2:
     'Team members come from renowned institutions and Fortune 500 companies such as Chinese Academy of Sciences, Linde. <br /> Stay true. Stay right. Stay long.',
-  //'团队成员来自中科院大化所、林德等知名机构和世界500强企业,有专业技术和管理经验,感谢每一位<a className="underline" href="https://github.com/tangly1024/NotionNext/graphs/contributors">贡献者</a>',
 
   // 这里不支持CONFIG和环境变量，需要一一修改此处代码。
   STARTER_TEAM_ITEMS: [
@@ -250,14 +248,6 @@ const CONFIG = {
 
   // 嵌入外部表单
   //STARTER_CONTACT_MSG_EXTERNAL_URL: 'https://noteforms.com/forms/yfctc7', // 基于NoteForm创建，将留言数据存在Notion中
-  //   自定义留言表单，以下几个配置暂时废弃
-  //   STARTER_CONTACT_MSG_TITLE: '向我们留言',
-  //   STARTER_CONTACT_MSG_NAME: '姓名',
-  //   STARTER_CONTACT_MSG_EMAIL: '邮箱地址',
-  //   STARTER_CONTACT_MSG_PHONE: '联系电话',
-  //   STARTER_CONTACT_MSG_TEXT: '消息内容',
-  //   STARTER_CONTACT_MSG_SEND: '发送消息',
-  //   STARTER_CONTACT_MSG_THANKS: '感谢您的留言',
 
   // 合作伙伴的图标
   STARTER_BRANDS_ENABLE: false, // 合作伙伴开关
@@ -289,72 +279,54 @@ const CONFIG = {
     {
       IMAGE: '/images/starter/brands/tailgrids.svg',
       IMAGE_WHITE: '/images/starter/brands/tailgrids-white.svg',
-      URL: '"https://tailgrids.com/',
+      URL: 'https://tailgrids.com/',
       TITLE: 'tailgrids'
     }
   ],
 
   STARTER_FOOTER_SLOGAN: 'We create value for brands and companies through technology.',
 
-  // 页脚三列菜单组
+  // 页脚三列菜单组（使用相对路径，Next.js 会自动加 /en 前缀；均为站内已有页面）
   STARTER_FOOTER_LINK_GROUP: [
     {
       TITLE: 'About Us',
       LINK_GROUP: [
         { TITLE: 'Home Page', URL: '/#home' },
-        { TITLE: 'About Us', URL: 'https://www.paisotech.com/about' },
-        {
-          TITLE: 'Technical Support',
-          URL: 'https://www.paisotech.com/article/technical-support'
-        },
-        {
-          TITLE: 'Cooperation Opportunities',
-          URL: 'https://www.paisotech.com/article/my-service'
-        }
+        { TITLE: 'About Us', URL: '/about' },
+        { TITLE: 'Selection Guide', URL: '/article/selection-guide' },
+        { TITLE: 'Applications', URL: '/case' }
       ]
     },
     {
       TITLE: 'Hydrogen Compressor',
       LINK_GROUP: [
-        {
-          TITLE: 'Product Series',
-          URL: 'https://www.paisotech.com/product-series'
-        },
-        {
-          TITLE: 'Technical Support',
-          URL: 'https://www.paisotech.com/article/technical-support'
-        },
-        { TITLE: 'Cooperation Opportunities', URL: 'https://www.paisotech.com/article/my-service' }
+        { TITLE: 'Product Overview', URL: '/new-products' },
+        { TITLE: 'Selection Guide', URL: '/article/selection-guide' },
+        { TITLE: 'Customized Deployment', URL: '/article/customized-deployment' },
+        { TITLE: 'Request a Quote', URL: '/article/quote' }
       ]
     },
     {
-      TITLE: 'Customized Deployment',
+      TITLE: 'Support',
       LINK_GROUP: [
-        {
-          TITLE: 'Scenario Research and Customization of Requirements',
-          URL: 'https://www.paisotech.com/article/customized-deployment'
-        },
-        {
-          TITLE: 'Plans and Quotes',
-          URL: 'https://www.paisotech.com/article/quotes'
-        },
-        {
-          TITLE: 'Application Cases',
-          URL: 'https://www.paisotech.com/article/application-cases'
-        }
+        { TITLE: 'Technical Support', URL: '/article/technical-support' },
+        { TITLE: 'Technical Insights', URL: '/technology' },
+        { TITLE: 'Applications', URL: '/case' },
+        { TITLE: 'Contact Us', URL: '/about' }
       ]
     }
   ],
 
   STARTER_FOOTER_BLOG_LATEST_TITLE: 'Latest Articles',
 
+  // Legal pages have been created and published in Notion (privacy-policy / legacy-notice / terms-of-use)
   STARTER_FOOTER_PRIVACY_POLICY_TEXT: 'Privacy Policy',
   STARTER_FOOTER_PRIVACY_POLICY_URL: '/privacy-policy',
 
   STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_TEXT: 'Legal Notice',
   STARTER_FOOTER_PRIVACY_LEGAL_NOTICE_URL: '/legacy-notice',
 
-  STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_TEXT: 'Terms of Service',
+  STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_TEXT: 'Terms of Use',
   STARTER_FOOTER_PRIVACY_TERMS_OF_SERVICE_URL: '/terms-of-use',
 
   // 404页面的提示语
@@ -369,8 +341,7 @@ const CONFIG = {
   STARTER_CTA_DESCRIPTION:
     'Visit the technology section, where we provide detailed application cases to help you understand immediately.',
   STARTER_CTA_BUTTON: true, // 是否显示按钮
-  STARTER_CTA_BUTTON_URL:
-    'https://www.paisotech.com/about',
+  STARTER_CTA_BUTTON_URL: '/about',
   STARTER_CTA_BUTTON_TEXT: 'Contact Information',
 
   STARTER_POST_REDIRECT_ENABLE: false, // 默認開啟重定向
