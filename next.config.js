@@ -258,7 +258,17 @@ const nextConfig = {
           source: '/feed',
           destination: '/rss/feed.xml',
           permanent: true
-        }
+        },
+        ...['1', '2', '3'].map(id => ({
+          source: `/feature-${id}`,
+          destination: '/products',
+          permanent: true
+        })),
+        ...['1', '2', '3'].map(id => ({
+          source: `/en/feature-${id}`,
+          destination: '/en/products',
+          permanent: true
+        }))
       ]
     },
   // 重写url

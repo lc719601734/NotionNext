@@ -70,6 +70,18 @@ const SEO = props => {
   const language =
     router?.locale || siteConfig('LANG', 'zh-CN', NOTION_CONFIG)
   const lang = String(language).replace('-', '_') // Facebook OpenGraph 要 zh_CN 這樣的格式才抓得到語言
+  const isEnglishLanguage = String(language).toLowerCase().startsWith('en')
+  const defaultShareImage = isEnglishLanguage
+    ? '/images/og/paisotech-og-en.jpg'
+    : '/images/og/paisotech-og-zh.jpg'
+  const usesLegacyDefaultCover =
+    !meta?.image ||
+    meta.image === '/bg_image.jpg' ||
+    String(meta.image).split('?')[0].endsWith('/bg_image.jpg')
+  image = getAbsoluteImageUrl(
+    usesLegacyDefaultCover ? defaultShareImage : meta.image,
+    LINK
+  )
   const category = Array.isArray(meta?.category)
     ? meta?.category?.[0]
     : meta?.category || KEYWORDS // section 主要是像是 category 這樣的分類，Facebook 用這個來抓連結的分類
@@ -115,12 +127,38 @@ const SEO = props => {
     null,
     NOTION_CONFIG
   )
+  const ANALYTICS_GOOGLE_ID = siteConfig(
+    'ANALYTICS_GOOGLE_ID',
+    null,
+    NOTION_CONFIG
+  )
 
   const FACEBOOK_PAGE = siteConfig('FACEBOOK_PAGE', null, NOTION_CONFIG)
   const TWITTER_SITE = siteConfig('TWITTER_SITE', '', NOTION_CONFIG)
   const TWITTER_CREATOR = siteConfig('TWITTER_CREATOR', '', NOTION_CONFIG)
 
   const AUTHOR = siteConfig('AUTHOR')
+
+  const supportsEnglishLocale =
+    Array.isArray(router?.locales) &&
+    router.locales.some(locale => String(locale).toLowerCase().startsWith('en'))
+  let zhAlternateUrl = url
+  let enAlternateUrl = url
+  if (supportsEnglishLocale) {
+    try {
+      const parsedUrl = new URL(url, LINK)
+      const pathname =
+        parsedUrl.pathname.replace(/^\/en(?=\/|$)/, '') || '/'
+      const zhSlug = pathname === '/' ? '' : pathname.replace(/^\/+/, '')
+      const enSlug = pathname === '/' ? 'en' : `en/${zhSlug}`
+      zhAlternateUrl = createSiteUrl(LINK, zhSlug) || LINK
+      enAlternateUrl = createSiteUrl(LINK, enSlug) || url
+    } catch {
+      zhAlternateUrl = url
+      enAlternateUrl = url
+    }
+  }
+
   return (
     <Head>
       <link rel='icon' href={favicon} />
@@ -164,6 +202,13 @@ const SEO = props => {
 
       {/* 基础SEO元数据 */}
       <link rel='canonical' href={url} />
+      {supportsEnglishLocale && (
+        <>
+          <link rel='alternate' hrefLang='zh-CN' href={zhAlternateUrl} />
+          <link rel='alternate' hrefLang='en' href={enAlternateUrl} />
+          <link rel='alternate' hrefLang='x-default' href={zhAlternateUrl} />
+        </>
+      )}
       <meta name='keywords' content={keywords} />
       <meta name='description' content={description} />
       <meta name='author' content={AUTHOR} />
@@ -250,8 +295,12 @@ const SEO = props => {
 
       {/* DNS预取和预连接 */}
       {hasWebFontUrl && <link rel='dns-prefetch' href='//fonts.googleapis.com' />}
-      <link rel='dns-prefetch' href='//www.google-analytics.com' />
-      <link rel='dns-prefetch' href='//www.googletagmanager.com' />
+      {ANALYTICS_GOOGLE_ID && (
+        <>
+          <link rel='dns-prefetch' href='//www.google-analytics.com' />
+          <link rel='dns-prefetch' href='//www.googletagmanager.com' />
+        </>
+      )}
       {hasWebFontUrl && (
         <link
           rel='preconnect'
@@ -369,14 +418,20 @@ const getSEOMeta = (props, router, locale) => {
 
   const TITLE = siteConfig('TITLE')
   switch (router.route) {
-    case '/':
+    case '/': {
+      const isEnglishHome = String(router?.locale || '')
+        .toLowerCase()
+        .startsWith('en')
       return {
-        title: `${siteInfo?.title} | ${siteInfo?.description}`,
+        title: isEnglishHome
+          ? 'PaisoTech | Compact Hydrogen Compressors & Filling Packages'
+          : '湃索科技｜小型高压氢气压缩机与增压充装设备制造商',
         description: `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
         slug: '',
         type: 'website'
       }
+    }
     case '/archive':
       return {
         title: `${locale.NAV.ARCHIVE} | ${siteInfo?.title}`,
