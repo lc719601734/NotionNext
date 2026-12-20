@@ -89,8 +89,8 @@ export const Hero = props => {
                         src={heroPreviewImage}
                         alt={siteTitle || 'PaisoTech hydrogen compressor'}
                         title={siteTitle}
-                        width={1280}
-                        height={720}
+                        width={2848}
+                        height={1600}
                         sizes='(max-width: 845px) 100vw, 845px'
                         priority
                         className='mx-auto h-auto w-full object-cover object-center'
