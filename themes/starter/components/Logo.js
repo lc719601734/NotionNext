@@ -16,6 +16,8 @@ export const Logo = props => {
   const router = useRouter()
   const logoWhite = starterConfig('STARTER_LOGO_WHITE')
   const logoNormal = starterConfig('STARTER_LOGO')
+  const footerLogo = starterConfig('STARTER_FOOTER_LOGO')
+  const siteTitle = starterConfig('TITLE')
   const { isDarkMode } = useGlobal()
   const [logo, setLogo] = useState(logoWhite)
   const [logoTextColor, setLogoTextColor] = useState('text-white')
@@ -44,29 +46,34 @@ export const Logo = props => {
     }
   }, [isDarkMode, router])
 
+  const displayLogo = props.footer && footerLogo ? footerLogo : logo
+  const logoHeightClass = props.footer ? 'h-9 sm:h-10' : 'h-7 sm:h-8'
+
   return (
     <div className='w-60 max-w-full px-4'>
       <div className='navbar-logo flex items-center w-full py-5 cursor-pointer'>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        {logo && (
+        {displayLogo && (
           <LazyImage
             priority
             onClick={() => {
               router.push('/')
             }}
-            src={logo}
-            alt='logo'
-            className='header-logo mr-1 h-8'
+            src={displayLogo}
+            alt={siteTitle || 'PaisoTech'}
+            className={`header-logo mr-0 w-auto max-w-full ${logoHeightClass}`}
           />
         )}
-        {/* logo文字 */}
-        <span
-          onClick={() => {
-            router.push('/')
-          }}
-          className={`${logoTextColor} logo dark:text-white py-1.5 header-logo-text whitespace-nowrap text-2xl font-semibold`}>
-          {starterConfig('TITLE')}
-        </span>
+        {/* 未配置图片时才展示文字 Logo，避免与完整字标重复 */}
+        {!displayLogo && (
+          <span
+            onClick={() => {
+              router.push('/')
+            }}
+            className={`${logoTextColor} logo dark:text-white py-1.5 header-logo-text whitespace-nowrap text-2xl font-semibold`}>
+            {siteTitle}
+          </span>
+        )}
       </div>
     </div>
   )

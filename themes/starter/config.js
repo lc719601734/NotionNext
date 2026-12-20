@@ -9,9 +9,10 @@ const CONFIG = {
   STARTER_COLOR_DARK: '#111928',
   STARTER_COLOR_TEXT_MUTED: '#637381',
 
-  // 默认只展示Logo文字，如果设置了logo图片，会在文字左侧显示图标
-  STARTER_LOGO: '', // 普通logo图片 示例：/images/starter/logo/logo.svg
-  STARTER_LOGO_WHITE: '', // 透明底浅色logo 示例： /images/starter/logo/logo-white.svg
+  // 页眉使用英文字标，页脚使用完整中英文组合标识
+  STARTER_LOGO: '/images/starter/logo/paisotech-wordmark-dark.png?v=20261220',
+  STARTER_LOGO_WHITE: '/images/starter/logo/paisotech-wordmark-white.png?v=20261220',
+  STARTER_FOOTER_LOGO: '/images/starter/logo/paisotech-logo-white.png?v=20261220',
 
   // MENU ， 菜单部分不在此处配置，请在Notion数据库中添加MENU
 
