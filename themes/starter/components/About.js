@@ -44,6 +44,8 @@ export const About = () => {
                       <img
                         src={starterConfig('STARTER_ABOUT_IMAGE_1')}
                         alt='about image'
+                        loading='lazy'
+                        decoding='async'
                         className='h-full w-full object-cover object-center'
                       />
                     </div>
@@ -54,6 +56,8 @@ export const About = () => {
                       <img
                         src={starterConfig('STARTER_ABOUT_IMAGE_2')}
                         alt='about image'
+                        loading='lazy'
+                        decoding='async'
                         className='h-full w-full object-cover object-center'
                       />
                     </div>
