@@ -47,10 +47,13 @@ export const Logo = props => {
   }, [isDarkMode, router])
 
   const displayLogo = props.footer && footerLogo ? footerLogo : logo
-  const logoHeightClass = props.footer ? 'h-9 sm:h-10' : 'h-7 sm:h-8'
+  const logoHeightClass = props.footer
+    ? 'max-h-9 sm:max-h-10'
+    : 'max-h-7 sm:max-h-8'
 
   return (
-    <div className='w-60 max-w-full px-4'>
+    <div
+      className={`${props.footer ? 'w-auto' : 'w-60'} max-w-full px-4`}>
       <div className='navbar-logo flex items-center w-full py-5 cursor-pointer'>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {displayLogo && (
@@ -61,7 +64,7 @@ export const Logo = props => {
             }}
             src={displayLogo}
             alt={siteTitle || 'PaisoTech'}
-            className={`header-logo mr-0 w-auto max-w-full ${logoHeightClass}`}
+            className={`header-logo mr-0 h-auto w-auto max-w-full ${logoHeightClass}`}
           />
         )}
         {/* 未配置图片时才展示文字 Logo，避免与完整字标重复 */}
