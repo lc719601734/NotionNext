@@ -10,8 +10,8 @@ const CONFIG = {
 
   // 英雄区块导航
   STARTER_HERO_ENABLE: true, // 开启英雄区
-  STARTER_HERO_TITLE_1: 'Oil-free Hydrogen Compressor and High-Pressure Heat Exchanger Manufacturer', // 英雄区文字
-  STARTER_HERO_TITLE_2: 'Compact, low-noise compression and thermal management systems for hydrogen refueling, drone fueling, and industrial gas applications.', // 英雄区文字
+  STARTER_HERO_TITLE_1: 'Compact High-Pressure Hydrogen Compressors & Boosting/Filling Packages', // 英雄区文字
+  STARTER_HERO_TITLE_2: 'Focused on core 25–50 Nm³/h, 7.5–11 kW models for cylinder and bundle filling, distributed hydrogen production, fuel-cell testing and UAV hydrogen supply, with integrated compression, controls and thermal-management modules.', // 英雄区文字
   // 英雄区两个按钮，如果TEXT留空则隐藏按钮（使用站内相对路径，Next.js 会自动添加 /en 语言前缀）
   STARTER_HERO_BUTTON_1_TEXT: 'Product Overview', // 英雄区按钮
   STARTER_HERO_BUTTON_1_URL: '/new-products', // 英雄区按钮
@@ -35,7 +35,7 @@ const CONFIG = {
   STARTER_FEATURE_TITLE: 'Core Capabilities', // 特性
   STARTER_FEATURE_TEXT_1: 'High-reliability solutions for real industrial conditions', // 特性
   STARTER_FEATURE_TEXT_2:
-    'PaisoTech focuses on hydrogen compression, thermal management, and on-site energy solutions to improve system reliability, reduce operational cost, and accelerate practical deployment.', // 特性
+    'PaisoTech focuses on compact high-pressure hydrogen compression, boosting and cylinder-filling packages, with integrated controls, safety interlocks and matched thermal-management modules.', // 特性
 
   STARTER_FEATURE_1_TITLE_1: 'Ultimate Miniaturization', // 特性1
   STARTER_FEATURE_1_TEXT_1: 'Optimize space. Eliminate waste', // 特性1
@@ -53,14 +53,14 @@ const CONFIG = {
   STARTER_FEATURE_3_BUTTON_URL: '/feature-3', // 特性3
 
   STARTER_FEATURE_4_TITLE_1: 'Safe & Reliable', // 特性4
-  STARTER_FEATURE_4_TEXT_1: 'Servo brake with self-locking, emergency stop interlock, explosion-proof design, 5000-8000h service life.', // 特性4
+  STARTER_FEATURE_4_TEXT_1: 'Servo brake with power-off locking, emergency stop and safety interlocks; explosion-protection design can be configured according to project requirements, and maintenance intervals depend on the model and operating conditions.', // 特性4
   STARTER_FEATURE_4_BUTTON_TEXT: 'Learn more', // 特性4
   STARTER_FEATURE_4_BUTTON_URL: '/feature-4', // 特性4
 
   // 首页ABOUT区块
   STARTER_ABOUT_ENABLE: true, // ABOUT区块开关
-  STARTER_ABOUT_TITLE: 'Reliable hydrogen and gas handling solutions for industrial operations.',
-  STARTER_ABOUT_TEXT: 'PaisoTech delivers safe, efficient, and scalable hydrogen compression, storage, and thermal management solutions for industrial and field applications, helping customers improve system reliability and reduce long-term operating cost. <br /> <br /> Built for complex conditions, our solutions are designed to support practical deployment and long-term performance stability.',
+  STARTER_ABOUT_TITLE: 'Skid-mounted hydrogen filling and distributed supply packages for small-flow high-pressure applications.',
+  STARTER_ABOUT_TEXT: 'PaisoTech focuses on the 25–50 Nm³/h flow range, with 7.5–11 kW standard models as the core, and also provides 50–100 Nm³/h units plus series/parallel configurations. Boosting and filling units, buffer storage, controls, safety interlocks, cooling and piping modules can be integrated into skid systems for cylinder/bundle filling, distributed hydrogen production, fuel-cell testing and UAV ground hydrogen supply. <br /> <br /> Heat exchangers are supplied mainly as skid thermal-management modules and can also be customized separately. Selection and integration are based on inlet/discharge pressure, flow, temperature, cooling, hazardous-area classification and installation conditions.',
   STARTER_ABOUT_BUTTON_TEXT: 'Learn more',
   STARTER_ABOUT_BUTTON_URL: '/case',
   STARTER_ABOUT_IMAGE_1: '/images/starter/about/about-image-01.webp',

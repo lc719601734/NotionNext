@@ -17,8 +17,8 @@ const CONFIG = {
 
   // 英雄区块导航
   STARTER_HERO_ENABLE: true, // 开启英雄区
-  STARTER_HERO_TITLE_1: '无油氢气压缩机与高压氢气换热器专业制造商', // 英雄区文字
-  STARTER_HERO_TITLE_2: '面向加氢站、无人机加注、分布式制氢与工业特气场景，提供紧凑型压缩与换热装备。', // 英雄区文字
+  STARTER_HERO_TITLE_1: '小型高压氢气压缩机与增压充装设备制造商', // 英雄区文字
+  STARTER_HERO_TITLE_2: '聚焦25–50 Nm³/h、7.5–11 kW主力机型，为气瓶/瓶组充装、分布式制氢、燃料电池测试及无人机供氢提供压缩、增压、控制与换热配套。', // 英雄区文字
   // 英雄区两个按钮，如果TEXT留空则隐藏按钮（使用站内相对路径，方便预览环境和域名切换）
   STARTER_HERO_BUTTON_1_TEXT: '产品介绍', // 英雄区按钮
   STARTER_HERO_BUTTON_1_URL: '/new-products', // 英雄区按钮
@@ -42,7 +42,7 @@ const CONFIG = {
   STARTER_FEATURE_TITLE: '核心能力', // 特性
   STARTER_FEATURE_TEXT_1: '高可靠性的产品能力', // 特性
   STARTER_FEATURE_TEXT_2:
-    'PaisoTech 聚焦氢气增压、热管理与现场供能解决方案，帮助客户提升系统稳定性、降低运维成本，并加速产品落地应用。', // 特性
+    'PaisoTech 聚焦小型高压氢气压缩、增压充装与撬装集成，并提供控制联锁和热管理配套，帮助客户提升系统稳定性、降低运维成本。', // 特性
 
   STARTER_FEATURE_1_TITLE_1: '极致的小型化', // 特性1
   STARTER_FEATURE_1_TEXT_1: '追求极致的空间设计，减少空间浪费', // 特性1
@@ -50,7 +50,7 @@ const CONFIG = {
   STARTER_FEATURE_1_BUTTON_URL: '/new-products', // 特性1
 
   STARTER_FEATURE_2_TITLE_1: '无噪音污染', // 特性2
-  STARTER_FEATURE_2_TEXT_1: '低至65分贝的工作噪音,营造安静且高效的工作环境,杜绍员工听力损伤', // 特性2
+  STARTER_FEATURE_2_TEXT_1: '低至65分贝的工作噪音，营造安静且高效的工作环境，降低长期运行噪声影响。', // 特性2
   STARTER_FEATURE_2_BUTTON_TEXT: '了解更多', // 特性2
   STARTER_FEATURE_2_BUTTON_URL: '/new-products', // 特性2
 
@@ -60,14 +60,14 @@ const CONFIG = {
   STARTER_FEATURE_3_BUTTON_URL: '/new-products', // 特性3
 
   STARTER_FEATURE_4_TITLE_1: '安全可靠', // 特性4
-  STARTER_FEATURE_4_TEXT_1: '伺服电机制动器具备断电抱闸自锁功能,全面的急停连锁控制,防爆设计,长达5000~8000h的保养周期', // 特性4
+  STARTER_FEATURE_4_TEXT_1: '伺服电机制动器具备断电抱闸自锁功能，配置急停与安全联锁；防爆方案可按项目需求设计，保养周期以具体机型和工况为准。', // 特性4
   STARTER_FEATURE_4_BUTTON_TEXT: '了解更多', // 特性4
   STARTER_FEATURE_4_BUTTON_URL: '/new-products', // 特性4
 
   // 首页ABOUT区块
   STARTER_ABOUT_ENABLE: true, // ABOUT区块开关
-  STARTER_ABOUT_TITLE: '高效、稳定的氢能源与特气解决方案',
-  STARTER_ABOUT_TEXT: 'PaisoTech 致力于为工业与应用场景客户提供高可靠性的氢气增压、储运与热管理解决方案，帮助客户以更低成本实现更高效、可持续的用气运营。 <br /> <br /> 面向复杂场景，我们持续优化系统稳定性、安全性与现场适配能力，打造更具竞争力的产品与服务体系。',
+  STARTER_ABOUT_TITLE: '面向小流量高压氢气充装与分布式供氢的撬装方案',
+  STARTER_ABOUT_TEXT: 'PaisoTech 以25–50 Nm³/h流量段、7.5–11 kW标准机型为主力，并可提供50–100 Nm³/h机型及串联/并联组合方案；增压充装单元、缓冲、控制联锁、冷却及管路模块可集成于撬装系统，服务气瓶/瓶组充装、分布式制氢、燃料电池测试和无人机地面供氢等场景。 <br /> <br /> 换热器主要作为撬装热管理配套，也可按项目工况单独定制；我们根据进排气压力、流量、温度、冷却、防爆与安装环境完成选型和集成。',
   STARTER_ABOUT_BUTTON_TEXT: '了解更多',
   STARTER_ABOUT_BUTTON_URL: '/case',
   STARTER_ABOUT_IMAGE_1: '/images/starter/about/about-image-01.webp',
