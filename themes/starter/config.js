@@ -10,9 +10,9 @@ const CONFIG = {
   STARTER_COLOR_TEXT_MUTED: '#637381',
 
   // 页眉使用英文字标，页脚使用完整中英文组合标识
-  STARTER_LOGO: '/images/starter/logo/paisotech-wordmark-dark.png?v=20261220',
-  STARTER_LOGO_WHITE: '/images/starter/logo/paisotech-wordmark-white.png?v=20261220',
-  STARTER_FOOTER_LOGO: '/images/starter/logo/paisotech-logo-white.png?v=20261220',
+  STARTER_LOGO: '/images/starter/logo/paisotech-wordmark-dark.webp?v=20261220-webp',
+  STARTER_LOGO_WHITE: '/images/starter/logo/paisotech-wordmark-white.webp?v=20261220-webp',
+  STARTER_FOOTER_LOGO: '/images/starter/logo/paisotech-logo-white.webp?v=20261220-webp',
 
   // MENU ， 菜单部分不在此处配置，请在Notion数据库中添加MENU
 
