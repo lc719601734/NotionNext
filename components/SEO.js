@@ -19,6 +19,13 @@ const SEO = props => {
     siteConfig('LINK', siteInfo?.link, NOTION_CONFIG)
   )
   const SUB_PATH = siteConfig('SUB_PATH', '')
+  const siteOrigin = (() => {
+    try {
+      return new URL(LINK).origin
+    } catch {
+      return 'https://www.paisotech.com'
+    }
+  })()
   let url = PATH?.length ? createSiteUrl(LINK, SUB_PATH) || LINK : LINK
   let image
   const router = useRouter()
@@ -78,10 +85,9 @@ const SEO = props => {
     !meta?.image ||
     meta.image === '/bg_image.jpg' ||
     String(meta.image).split('?')[0].endsWith('/bg_image.jpg')
-  image = getAbsoluteImageUrl(
-    usesLegacyDefaultCover ? defaultShareImage : meta.image,
-    LINK
-  )
+  image = usesLegacyDefaultCover
+    ? `${siteOrigin}${defaultShareImage}`
+    : getAbsoluteImageUrl(meta.image, LINK)
   const category = Array.isArray(meta?.category)
     ? meta?.category?.[0]
     : meta?.category || KEYWORDS // section 主要是像是 category 這樣的分類，Facebook 用這個來抓連結的分類
@@ -146,13 +152,13 @@ const SEO = props => {
   let enAlternateUrl = url
   if (supportsEnglishLocale) {
     try {
-      const parsedUrl = new URL(url, LINK)
+      const parsedUrl = new URL(url, siteOrigin)
       const pathname =
         parsedUrl.pathname.replace(/^\/en(?=\/|$)/, '') || '/'
       const zhSlug = pathname === '/' ? '' : pathname.replace(/^\/+/, '')
       const enSlug = pathname === '/' ? 'en' : `en/${zhSlug}`
-      zhAlternateUrl = createSiteUrl(LINK, zhSlug) || LINK
-      enAlternateUrl = createSiteUrl(LINK, enSlug) || url
+      zhAlternateUrl = createSiteUrl(siteOrigin, zhSlug) || siteOrigin
+      enAlternateUrl = createSiteUrl(siteOrigin, enSlug) || url
     } catch {
       zhAlternateUrl = url
       enAlternateUrl = url
